@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "backend": { "root": "backend/", "framework": "fastapi", "entrypoint": "main:app" },
+    "frontend": { "root": "next-frontend/", "framework": "nextjs", "bindings": [
+      { "type": "service", "service": "backend", "format": "url", "env": "BACKEND_URL" }
+    ] }
+  },
+  "rewrites": [
+    { "source": "/webhook", "destination": { "service": "backend" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
+  ]
+}

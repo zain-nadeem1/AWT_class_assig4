@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f3">
+  <meta name="description" content="A clear, voice-first business dashboard for everyday shop management.">
+  <title>Dukaan — Business, in your voice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="setup-screen" class="setup-screen hidden">
+    <div class="setup-card">
+      <div class="brand-lockup"><span class="brand-mark">d.</span><span>dukaan<span class="brand-dot">.</span></span></div>
+      <div class="eyebrow">YOUR BUSINESS, IN YOUR VOICE</div>
+      <h1>One clear view<br>of your shop.</h1>
+      <p class="setup-copy">Connect your WhatsApp assistant and keep stock, sales and balances in one calm place.</p>
+      <form id="connect-form" class="connect-form">
+        <label>Admin access key<input id="admin-token" type="password" autocomplete="current-password" placeholder="Enter your admin key" required></label>
+        <label>Existing shop ID <span class="label-optional">optional</span><input id="existing-shop-id" inputmode="numeric" placeholder="Leave blank to set up a new shop"></label>
+        <div id="new-shop-fields">
+          <div class="form-row">
+            <label>Shop name<input id="shop-name" maxlength="120" placeholder="e.g. Noor General Store"></label>
+            <label>WhatsApp number<input id="owner-number" inputmode="numeric" placeholder="923001234567"></label>
+          </div>
+          <label>Preferred language<select id="shop-language"><option value="auto">Let the assistant detect it</option><option>Urdu</option><option>Punjabi</option><option>Pashto</option><option>Sindhi</option><option>Saraiki</option><option>Balochi</option><option>Hindi</option></select></label>
+        </div>
+        <button class="button button-primary button-wide" type="submit">Connect my shop <span aria-hidden="true">↗</span></button>
+      </form>
+      <button id="demo-button" class="demo-link" type="button">Take a look around with sample data <span>→</span></button>
+      <p class="setup-footnote"><span class="secure-icon">✳</span> Your admin key is kept only for this browser session.</p>
+    </div>
+    <div class="setup-art" aria-hidden="true">
+      <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+      <div class="art-sun"></div><div class="art-leaf leaf-one"></div><div class="art-leaf leaf-two"></div>
+      <div class="art-caption"><span class="caption-wave">)))</span><div><b>“Aaj 10 kilo cheeni bechi.”</b><small>Sales recorded. Stock updated. You’re all set.</small></div></div>
+      <div class="art-label">GOOD BUSINESS, MADE SIMPLE</div>
+    </div>
+  </div>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a class="brand-lockup" href="#overview" aria-label="Dukaan home"><span class="brand-mark">d.</span><span>dukaan<span class="brand-dot">.</span></span></a>
+        <button class="mobile-close icon-button" id="sidebar-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="shop-switcher"><div class="shop-avatar">N</div><div class="shop-switch-copy"><b id="sidebar-shop-name">My shop</b><span>Business account</span></div><span class="switch-chevron">⌄</span></div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span>Overview</button>
+        <button class="nav-item" data-view="inventory"><span class="nav-icon">▦</span>Inventory<span class="nav-count" id="nav-stock-count">0</span></button>
+        <button class="nav-item" data-view="ledger"><span class="nav-icon">↗</span>Transactions</button>
+        <button class="nav-item" data-view="accounts"><span class="nav-icon">◎</span>Accounts<span class="nav-dot"></span></button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="assistant-card">
+        <div class="assistant-spark">✳</div><div class="assistant-title">Your voice assistant</div>
+        <p>Speak naturally on WhatsApp. Your books stay up to date.</p>
+        <div class="assistant-status"><span class="status-pulse"></span><span id="assistant-status-text">Ready to help</span></div>
+      </div>
+      <button class="nav-item settings-link" data-view="settings"><span class="nav-icon">⚙</span>Settings</button>
+      <div class="profile-row"><div class="profile-avatar">A</div><div class="profile-copy"><b>Shop owner</b><span id="profile-phone">WhatsApp account</span></div><button id="disconnect-button" class="icon-button profile-more" title="Switch shop">···</button></div>
+    </aside>
+    <div id="sidebar-scrim" class="sidebar-scrim"></div>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button id="menu-button" class="icon-button mobile-menu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><i>/</i><b id="breadcrumb-current">Overview</b></div>
+        <div class="topbar-actions"><div class="live-pill"><span class="status-pulse"></span><span id="connection-label">Connected</span></div><button id="help-button" class="icon-button help-button" title="Help" aria-label="Help">?</button><div class="top-avatar">A</div></div>
+      </header>
+      <div class="page-wrap">
+        <section id="view-overview" class="view-section">
+          <div class="page-heading"><div><div class="eyebrow" id="today-label">YOUR BUSINESS AT A GLANCE</div><h1>Good morning<span class="heading-period">.</span></h1><p class="page-subtitle">Here’s what’s happening at <b id="heading-shop-name">your shop</b> today.</p></div><button class="button button-dark" id="quick-add"><span class="button-plus">＋</span> Add product</button></div>
+          <div class="metric-grid">
+            <article class="metric-card metric-highlight"><div class="metric-top"><span>Sales today</span><span class="metric-icon icon-teal">↗</span></div><div class="metric-value" id="metric-sales">PKR 0</div><div class="metric-note"><span class="metric-caption">Recorded through your assistant</span></div><div class="metric-decoration deco-teal"></div></article>
+            <article class="metric-card"><div class="metric-top"><span>Products in stock</span><span class="metric-icon icon-lime">▦</span></div><div class="metric-value" id="metric-products">0</div><div class="metric-note"><span class="metric-caption" id="metric-stock-units">0 total units</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span>To collect</span><span class="metric-icon icon-amber">↙</span></div><div class="metric-value" id="metric-receivable">PKR 0</div><div class="metric-note"><span class="metric-caption">Customer balances</span><button class="text-link" data-go="accounts">View all →</button></div></article>
+            <article class="metric-card"><div class="metric-top"><span>To pay</span><span class="metric-icon icon-lavender">↗</span></div><div class="metric-value" id="metric-payable">PKR 0</div><div class="metric-note"><span class="metric-caption">Supplier balances</span><button class="text-link" data-go="accounts">View all →</button></div></article>
+          </div>
+          <div class="content-grid dashboard-grid">
+            <article class="panel sales-panel"><div class="panel-heading"><div><div class="panel-kicker">PERFORMANCE</div><h2>Sales overview</h2></div><span class="period-select">Last 7 days <span>⌄</span></span></div><div class="chart-total"><b id="week-sales-total">PKR 0</b><span>total sales this week</span></div><div class="chart-wrap" id="sales-chart" aria-label="Sales chart for the last seven days"></div><div class="chart-axis"><span>7 days ago</span><span>Today</span></div></article>
+            <article class="panel assistant-panel"><div class="assistant-panel-orb"><span>✳</span></div><div class="panel-kicker">YOUR BUSINESS PARTNER</div><h2>Just say the word.</h2><p>Record sales, check your stock or ask who still owes you. Your assistant is ready on WhatsApp.</p><div class="voice-example"><span class="voice-play">▶</span><div><b>“Kitni cheeni baqi hai?”</b><small>Ask in your own language</small></div><span class="voice-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><button class="assistant-cta" data-go="settings">Set up WhatsApp <span>↗</span></button></article>
+          </div>
+          <div class="content-grid lower-grid">
+            <article class="panel low-stock-panel"><div class="panel-heading"><div><div class="panel-kicker">KEEP AN EYE ON</div><h2>Running low</h2></div><button class="text-link" data-go="inventory">All inventory →</button></div><div id="low-stock-list" class="low-stock-list"></div></article>
+            <article class="panel activity-panel"><div class="panel-heading"><div><div class="panel-kicker">JUST HAPPENED</div><h2>Recent activity</h2></div><button class="text-link" data-go="ledger">See ledger →</button></div><div id="recent-activity" class="activity-list"></div></article>
+          </div>
+          <div class="demo-banner hidden" id="demo-banner"><b>Sample data preview</b><span>This dashboard is showing example information. Connect your shop to see real records.</span><button id="demo-connect">Connect a shop →</button></div>
+        </section>
+
+        <section id="view-inventory" class="view-section hidden">
+          <div class="page-heading"><div><div class="eyebrow">YOUR CATALOG</div><h1>Inventory<span class="heading-period">.</span></h1><p class="page-subtitle">A clear view of what’s on your shelves.</p></div><button class="button button-dark" id="inventory-add"><span class="button-plus">＋</span> Add product</button></div>
+          <div class="inventory-summary" id="inventory-summary"></div>
+          <article class="panel table-panel"><div class="table-toolbar"><div><h2>All products</h2><span class="table-subtitle" id="product-count-label">0 products</span></div><div class="table-tools"><label class="search-box"><span>⌕</span><input id="product-search" placeholder="Search products" aria-label="Search products"></label><button class="filter-button" id="stock-filter">☷ <span>All stock</span><span>⌄</span></button></div></div><div class="table-scroll"><table><thead><tr><th>PRODUCT</th><th>STOCK LEVEL</th><th>UNIT PRICE</th><th>STATUS</th><th></th></tr></thead><tbody id="products-table"></tbody></table></div><div class="empty-state hidden" id="products-empty"><div class="empty-icon">▦</div><b>No products yet</b><p>Add your first product to start tracking stock.</p><button class="button button-primary" id="empty-add-product">Add a product</button></div></article>
+        </section>
+
+        <section id="view-ledger" class="view-section hidden">
+          <div class="page-heading"><div><div class="eyebrow">THE FULL PICTURE</div><h1>Transactions<span class="heading-period">.</span></h1><p class="page-subtitle">Every sale, purchase and expense in one place.</p></div><button class="button button-outline" id="refresh-ledger">↻ <span>Refresh</span></button></div>
+          <div class="ledger-summary" id="ledger-summary"></div>
+          <article class="panel table-panel"><div class="table-toolbar"><div><h2>Transaction history</h2><span class="table-subtitle">Your business, recorded as it happens</span></div><div class="table-tools"><label class="search-box"><span>⌕</span><input id="ledger-search" placeholder="Search ledger" aria-label="Search transactions"></label><select class="filter-select" id="ledger-filter" aria-label="Filter transaction type"><option value="all">All types</option><option value="sale">Sales</option><option value="purchase">Purchases</option><option value="expense">Expenses</option><option value="customer_payment">Customer payments</option><option value="supplier_payment">Supplier payments</option><option value="opening_stock">Opening stock</option><option value="reversal">Reversals</option></select></div></div><div class="table-scroll"><table><thead><tr><th>DETAILS</th><th>TYPE</th><th>DATE</th><th>AMOUNT</th><th>STOCK CHANGE</th><th></th></tr></thead><tbody id="ledger-table"></tbody></table></div><div class="empty-state hidden" id="ledger-empty"><div class="empty-icon">↗</div><b>No transactions found</b><p>Transactions from WhatsApp will appear here.</p></div></article>
+        </section>
+
+        <section id="view-accounts" class="view-section hidden">
+          <div class="page-heading"><div><div class="eyebrow">MONEY IN & OUT</div><h1>Accounts<span class="heading-period">.</span></h1><p class="page-subtitle">Know what’s owed to you and what you owe.</p></div><button class="button button-outline" id="refresh-accounts">↻ <span>Refresh</span></button></div>
+          <div class="account-cards"><article class="account-card account-receivable"><span class="account-card-icon">↙</span><span class="account-card-label">CUSTOMERS OWE YOU</span><b id="accounts-receivable">PKR 0</b><small>Outstanding customer balances</small></article><article class="account-card account-payable"><span class="account-card-icon">↗</span><span class="account-card-label">YOU OWE SUPPLIERS</span><b id="accounts-payable">PKR 0</b><small>Outstanding supplier balances</small></article></div>
+          <article class="panel table-panel balances-panel"><div class="table-toolbar"><div><h2>Open balances</h2><span class="table-subtitle">Updated from your recorded credit and payments</span></div><label class="search-box"><span>⌕</span><input id="account-search" placeholder="Search people" aria-label="Search account balances"></label></div><div class="table-scroll"><table><thead><tr><th>PERSON / BUSINESS</th><th>ACCOUNT</th><th>LAST ACTIVITY</th><th>OUTSTANDING</th></tr></thead><tbody id="balances-table"></tbody></table></div><div class="empty-state hidden" id="balances-empty"><div class="empty-icon">◎</div><b>All clear</b><p>Customer and supplier balances will appear here.</p></div></article>
+        </section>
+
+        <section id="view-settings" class="view-section hidden">
+          <div class="page-heading"><div><div class="eyebrow">YOUR WORKSPACE</div><h1>Settings<span class="heading-period">.</span></h1><p class="page-subtitle">Manage your business connection and assistant.</p></div></div>
+          <div class="settings-grid"><article class="panel settings-panel"><div class="settings-heading"><span class="settings-icon">◉</span><div><h2>Business profile</h2><p>Your shop details used by the assistant.</p></div></div><div class="settings-fields"><div><span>Shop name</span><b id="settings-shop-name">—</b></div><div><span>WhatsApp number</span><b id="settings-shop-phone">—</b></div><div><span>Preferred language</span><b id="settings-shop-language">—</b></div><div><span>Shop ID</span><b id="settings-shop-id">—</b></div></div><button class="button button-outline" id="switch-shop">Switch or add shop</button></article><article class="panel settings-panel"><div class="settings-heading"><span class="settings-icon settings-icon-green">✳</span><div><h2>Voice assistant</h2><p>Talk to your business in a language that feels natural.</p></div></div><div class="assistant-language-list"><span>Urdu</span><span>Punjabi</span><span>Pashto</span><span>Sindhi</span><span>Saraiki</span><span>Balochi</span><span>Hindi</span></div><div class="settings-note">Language and accent quality should be checked with real speakers before relying on voice transactions.</div><div class="whatsapp-setup-line"><span class="status-pulse"></span><b>WhatsApp connection</b><span id="settings-connection">Ready to configure</span></div></article></div>
+        </section>
+        <footer class="page-footer"><span>Made for the way you do business.</span><span>DUKAAN <i>·</i> BUSINESS ASSISTANT</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="product-dialog" class="product-dialog">
+    <form id="product-form" method="dialog">
+      <div class="dialog-heading"><div><div class="eyebrow">GROW YOUR CATALOG</div><h2>Add a product</h2></div><button type="button" class="icon-button dialog-close" id="close-product" aria-label="Close">×</button></div>
+      <p class="dialog-copy">Start with the basics. You can add stock by voice on WhatsApp any time.</p>
+      <label>Product name<input id="new-product-name" required maxlength="120" placeholder="e.g. Basmati rice"></label>
+      <div class="form-row"><label>Unit<select id="new-product-unit"><option>piece</option><option>kg</option><option>g</option><option>liter</option><option>dozen</option><option>pack</option><option>bag</option></select></label><label>Opening stock<input id="new-product-stock" type="number" min="0" step="0.001" value="0"></label></div>
+      <div class="form-row"><label>Sale price <span class="label-optional">PKR / unit</span><input id="new-product-price" type="number" min="0" step="0.01" placeholder="Optional"></label><label>Purchase cost <span class="label-optional">PKR / unit</span><input id="new-product-cost" type="number" min="0" step="0.01" placeholder="Optional"></label></div>
+      <label>Spoken names <span class="label-optional">comma separated</span><input id="new-product-aliases" placeholder="e.g. chawal, rice"></label>
+      <div class="dialog-actions"><button type="button" class="button button-outline" id="cancel-product">Cancel</button><button class="button button-primary" type="submit">Save product <span>↗</span></button></div>
+    </form>
+  </dialog>
+  <dialog id="help-dialog" class="product-dialog">
+    <div class="dialog-heading"><div><div class="eyebrow">VOICE COMMANDS</div><h2>How to use Dukaan</h2></div><button type="button" class="icon-button dialog-close" id="close-help" aria-label="Close">×</button></div>
+    <p class="dialog-copy">Send a voice note or text on WhatsApp in your own language:</p>
+    <ul class="help-list">
+      <li><b>Record a sale:</b> “10 kilo cheeni bechi” or “Sold 2 kg sugar to Ahmed on credit”</li>
+      <li><b>Record a purchase:</b> “Bought 5 kg rice for 1750”</li>
+      <li><b>Record an expense:</b> “Electricity bill 3200 paid”</li>
+      <li><b>Check stock or balances:</b> “Kitni cheeni baqi hai?” or “Who owes me money?”</li>
+      <li><b>Reverse a mistake:</b> “Undo last transaction” or click <i>Reverse</i> in Transactions</li>
+    </ul>
+  </dialog>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
