@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+**/node_modules/**
+**/.next/**
+**/__pycache__/**
+**/*.db
+*.docx
+.git/**
